@@ -3,13 +3,15 @@
 # Built from this checkout (not a fresh git clone) and compiled once at build
 # time. The previous image ran `npm start`, i.e. `tsc -w` in watch mode next to
 # the server in production, on a Debian image with build tools and certbot.
+# `npm run build` compiles the app and bundles it into one hashed file
+# (scripts/build.mjs) instead of ~330 module requests through SystemJS.
 
 FROM node:18.20.8-bookworm-slim AS build
 WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci --no-audit --no-fund
 COPY . .
-RUN npx tsc && npm prune --omit=dev --no-audit --no-fund
+RUN npm run build && npm prune --omit=dev --no-audit --no-fund
 
 FROM node:18.20.8-bookworm-slim
 ENV NODE_ENV=production

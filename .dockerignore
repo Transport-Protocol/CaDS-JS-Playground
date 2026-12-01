@@ -7,3 +7,5 @@ gcloud.txt
 doc
 Dockerfile
 .dockerignore
+dist
+index.html
