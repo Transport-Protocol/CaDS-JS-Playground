@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>CaDS – Communication and Distributed Systems | HAW Hamburg</title>
+    <meta name="description" content="The Communication and Distributed Systems (CaDS) group at HAW Hamburg researches transport protocols such as TCP and SCTP, WebRTC, distributed and embedded systems for wired and wireless networks.">
+    <link rel="canonical" href="https://cads.informatik.haw-hamburg.de/">
+    <base href="/">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="CaDS – HAW Hamburg">
+    <meta property="og:title" content="CaDS – Communication and Distributed Systems | HAW Hamburg">
+    <meta property="og:description" content="Research group for transport protocols, WebRTC, distributed and embedded systems at the Department Informatik, HAW Hamburg.">
+    <meta property="og:url" content="https://cads.informatik.haw-hamburg.de/">
+    <meta property="og:image" content="https://cads.informatik.haw-hamburg.de/images/becke_vorlaeufiges_logo.png">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:site" content="@CADS_HAW">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "ResearchOrganization",
+      "name": "Communication and Distributed Systems (CaDS)",
+      "url": "https://cads.informatik.haw-hamburg.de/",
+      "logo": "https://cads.informatik.haw-hamburg.de/images/becke_vorlaeufiges_logo.png",
+      "description": "Research group for transport protocols (TCP, SCTP), WebRTC, distributed and embedded systems.",
+      "parentOrganization": {
+        "@type": "CollegeOrUniversity",
+        "name": "Hamburg University of Applied Sciences (HAW Hamburg)",
+        "department": "Department Informatik",
+        "url": "https://www.haw-hamburg.de/"
+      },
+      "sameAs": ["https://twitter.com/CADS_HAW"]
+    }
+    </script>
+
+    <link rel="icon" href="/images/favicon.ico">
+    <link rel="preconnect" href="https://maxcdn.bootstrapcdn.com" crossorigin>
+    <link rel="preconnect" href="https://ajax.googleapis.com" crossorigin>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.1/css/bootstrap.min.css">
+    <link rel="stylesheet" href="{{CSS}}">
+    <style>
+        .cads-boot { text-align: center; padding-top: 2.5em; }
+        .cads-boot-text { max-width: 42em; margin: 2em auto; padding: 0 1em; text-align: left; }
+        .cads-spinner { width: 24px; height: 24px; margin: 1em auto; border: 3px solid #ccc;
+                        border-top-color: #555; border-radius: 50%; animation: cads-spin 1s linear infinite; }
+        @keyframes cads-spin { to { transform: rotate(360deg); } }
+    </style>
+</head>
+<body>
+    <my-app>
+        <!-- Served as static HTML for crawlers and first paint; Angular replaces it on start. -->
+        <div class="cads-boot">
+            <img src="/images/becke_vorlaeufiges_logo.png" alt="CaDS – Communication and Distributed Systems" width="224" height="106">
+            <div class="cads-spinner" role="status" aria-label="Loading"></div>
+        </div>
+        <main class="cads-boot-text">
+            <h1>Communication and distributed systems at the HAW Hamburg</h1>
+            <p>The „Communication and Distributed Systems“ (CaDS) group is part of the Department Informatik at the Hamburg University of Applied Sciences (HAW Hamburg). The research objectives include in general networking tasks, distributed systems, and (embedded) system design with applications in wired and wireless networks.</p>
+            <p>Currently the group has a special interest in transport protocols like TCP and SCTP and web real-time communication protocols like WebRTC.</p>
+            <p>The CaDS group is always looking for motivated students who are interested in the challenges of the future Internet.</p>
+            <nav>
+                <a href="/#/about">About</a> ·
+                <a href="/#/projects">Projects</a> ·
+                <a href="/#/publication">Publications</a> ·
+                <a href="/#/forstudents">For students</a> ·
+                <a href="/#/findcads">Find CaDS</a> ·
+                <a href="/#/impressum">Impressum</a>
+            </nav>
+        </main>
+    </my-app>
+
+    <script defer src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.1/jquery.min.js"></script>
+    <script defer src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.1/js/bootstrap.min.js"></script>
+    <script defer src="{{BUNDLE}}"></script>
+</body>
+</html>

@@ -1,79 +1,23 @@
-# Dockerfile
-# using debian:jessie for it's smaller size over ubuntu
-FROM debian:bookworm
+# CaDS homepage (Angular 2 front end + express/spdy server)
+#
+# Built from this checkout (not a fresh git clone) and compiled once at build
+# time. The previous image ran `npm start`, i.e. `tsc -w` in watch mode next to
+# the server in production, on a Debian image with build tools and certbot.
+# `npm run build` compiles the app and bundles it into one hashed file
+# (scripts/build.mjs) instead of ~330 module requests through SystemJS.
 
-# Replace shell with bash so we can source files
-RUN rm /bin/sh && ln -s /bin/bash /bin/sh
+FROM node:18.20.8-bookworm-slim AS build
+WORKDIR /app
+COPY package.json package-lock.json ./
+RUN npm ci --no-audit --no-fund
+COPY . .
+RUN npm run build && npm prune --omit=dev --no-audit --no-fund
 
-# Set environment variables
-
-
-# Run updates and install deps
-RUN apt-get update
-
-RUN apt-get install -y -q --no-install-recommends \
-    apt-transport-https \
-    build-essential \
-    ca-certificates \
-    curl \
-    g++ \
-    gcc \
-    git \
-    make \
-    nginx \
-    nano \
-    git \
-    sudo \
-    wget \
-    && rm -rf /var/lib/apt/lists/* \
-    && apt-get -y autoclean
-ENV appDir /var/www/app/current
-ENV NVM_DIR /usr/local/nvm
-ENV NODE_VERSION 18.13.0
-
-RUN echo 'deb http://ftp2.de.debian.org/debian/ testing main' >> /etc/apt/sources.list
-RUN apt-get update \
-  && apt-get install -y python3-certbot-apache -t testing \
-  && apt-get clean \
-  && rm -rf /var/lib/apt/lists/* 
-
-# Install nvm with node and nqpm
-RUN curl -o- https://raw.githubusercontent.com/creationix/nvm/v0.29.0/install.sh | bash \
-    && source $NVM_DIR/nvm.sh \
-    && nvm install $NODE_VERSION \
-    && nvm alias default $NODE_VERSION \
-    && nvm use default
-
-# Set up our PATH correctly so we don't have to long-reference npm, node, &c.
-ENV NODE_PATH $NVM_DIR/versions/node/v$NODE_VERSION/lib/node_modules
-ENV PATH      $NVM_DIR/versions/node/v$NODE_VERSION/bin:$PATH
-
-# Set the work directory
-RUN mkdir -p /var/www/app/
-RUN git clone https://github.com/Transport-Protocol/CaDS-JS-Playground /var/www/app/current
-RUN cd /var/www/app/current
-RUN ls -la
-WORKDIR ${appDir}
-
-# Add our package.json and install *before* adding our application files
-#ADD package.json ./
-#Expose the port
-EXPOSE 443 
-# RUN letsencrypt certonly --standalone --email martin.becke@haw-hamburg.de --agree-tos   -w /var/www/app/current/ -d cads.informatik.haw-hamburg.de
-#ADD . /var/www/app/current
-#CMD ["cd", "/var/www/app/current" ]
-
-RUN npm install 
-RUN npm install -g tsd
-RUN npm install typescript -g
-
-RUN npm install -g @angular/cli@latest
-#RUN npm install -g rxjs
-#RUN npm install -g rxjs-compat
-#RUN apt-get -y upgrade 
-#RUN npm uninstall tsc
-# RUN npm install
-# Add application files
-#RUN npm start
-CMD ["npm", "start"]
-# voila!
+FROM node:18.20.8-bookworm-slim
+ENV NODE_ENV=production
+WORKDIR /app
+COPY --from=build /app /app
+# Serves HTTP/2 on 443 with the Let's Encrypt certificate mounted read-only
+# from the host (/etc/letsencrypt is root-only), hence no USER switch.
+EXPOSE 443
+CMD ["node", "start.js"]

@@ -1,0 +1,11 @@
+.git
+node_modules
+app/*.js
+app/*.js.map
+*.sh
+gcloud.txt
+doc
+Dockerfile
+.dockerignore
+dist
+index.html
