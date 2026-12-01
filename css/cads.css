@@ -533,3 +533,68 @@ a.nontext /* used to override default properties of 'a' tag */
 	font-weight: 300;
 	font-style: normal;
 }
+
+/* ── Layout fixes (2026-12) ──────────────────────────────────────────────────
+   The templates start with Bootstrap .row elements outside a .container, so
+   their -15px margins (doubled where rows nest) pushed the page 30px wider than
+   the screen: phones zoomed out and clipped the menu button. */
+my-app > * > .row,
+.row.maxwindow {
+    margin-left: 0;
+    margin-right: 0;
+}
+
+/* Keep the last lines clear of the fixed CONTACT bar (50px). */
+body {
+    padding-bottom: 60px;
+}
+
+/* Imprint link inside the 800px footer frame instead of the browser edge;
+   clear the floated icon block so the link gets the full width. */
+.cads_footer_impressum {
+    clear: both;
+    text-align: right;
+    padding: 4px 0 8px;
+}
+
+/* The open contact panel sits on the same bottom edge as the 50px CONTACT
+   bar; reserve the bar's height so the imprint link is not covered. On the
+   toggled block, so the closed panel stays hidden behind the bar. */
+#cads_toggle_footer {
+    padding-bottom: 24px;
+}
+.cads_footer_impressum a {
+    position: static;
+}
+
+@media (max-width: 767px) {
+    /* The navbar is fixed and 151px high on phones; without a spacer the
+       headline and first lines sat underneath it. */
+    cads-header {
+        display: block;
+        min-height: 155px;
+    }
+
+    /* Full-width text column; justified text left wide gaps on narrow screens. */
+    .cads_bodytext {
+        min-width: 0;
+        width: 100%;
+        margin-left: 0;
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+    /* .cads_flie-text paragraphs are display:inline, so the alignment of the
+       column's line boxes is what counts. */
+    .cads_bodytext {
+        text-align: left;
+        -webkit-hyphens: auto;
+        hyphens: auto;
+    }
+
+    /* Contact icons below the address instead of floating off the right edge. */
+    .cads_footer_contact_menu {
+        float: none;
+        top: 0;
+        margin-top: 10px;
+    }
+}

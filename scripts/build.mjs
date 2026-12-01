@@ -9,6 +9,7 @@
 import { build } from 'esbuild';
 import { readFile, writeFile, rm } from 'node:fs/promises';
 import path from 'node:path';
+import { createHash } from 'node:crypto';
 
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 
@@ -60,7 +61,13 @@ const bundle = Object.keys(result.metafile.outputs).find((f) => f.endsWith('.js'
 const bytes = result.metafile.outputs[bundle].bytes;
 
 const template = await readFile(path.join(root, 'index.template.html'), 'utf8');
-if (!template.includes('{{BUNDLE}}')) throw new Error('index.template.html lacks {{BUNDLE}}');
-await writeFile(path.join(root, 'index.html'), template.replace('{{BUNDLE}}', '/' + bundle));
+if (!template.includes('{{BUNDLE}}') || !template.includes('{{CSS}}')) throw new Error('index.template.html lacks {{BUNDLE}} or {{CSS}}');
+// cads.css is cached for 7 days; a content hash in its URL makes changes visible at once.
+const css = await readFile(path.join(root, 'css', 'cads.css'));
+const cssVersion = createHash('sha256').update(css).digest('hex').slice(0, 10);
+await writeFile(
+  path.join(root, 'index.html'),
+  template.replace('{{BUNDLE}}', '/' + bundle).replace('{{CSS}}', '/css/cads.css?v=' + cssVersion),
+);
 
 console.log(`built ${bundle} (${(bytes / 1024).toFixed(0)} KB) and index.html`);
